@@ -21,6 +21,7 @@ import { toast } from "@edward/ui/components/sonner";
 import { useChatSubmissionGuards } from "@/hooks/chat/useChatSubmissionGuards";
 import { useImageUpload } from "@/hooks/server-state/useImageUpload";
 import { getBestGuessProvider } from "@edward/shared/schema";
+import { takePromptDraft } from "@/lib/chat/promptDraft";
 import { PromptTablets } from "@/components/promptTablets";
 import type { PromptbarRef } from "@edward/ui/components/ui/promptbar/promptbar.constants";
 
@@ -245,6 +246,17 @@ export default function AuthenticatedPromptbar({
   const handleSelectPrompt = useCallback((prompt: string) => {
     promptbarRef.current?.prefill(prompt);
   }, []);
+
+  const canRestoreDraft = Boolean(session?.user) && !effectiveChatId;
+  useEffect(() => {
+    if (!canRestoreDraft) {
+      return;
+    }
+    const draft = takePromptDraft();
+    if (draft) {
+      promptbarRef.current?.prefill(draft);
+    }
+  }, [canRestoreDraft]);
 
   const promptbarController = useMemo(
     () => ({

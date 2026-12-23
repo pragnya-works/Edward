@@ -9,8 +9,41 @@ const cdnHostname = (() => {
   }
 })();
 
+const SESSION_COOKIES = [
+  "better-auth.session_token",
+  "__Secure-better-auth.session_token",
+];
+
 const nextConfig = {
-  transpilePackages: ["@edward/ui", "@shadergradient/react"],
+  async rewrites() {
+    return {
+      beforeFiles: SESSION_COOKIES.map((key) => ({
+        source: "/",
+        has: [{ type: "cookie", key }],
+        destination: "/home",
+      })),
+    };
+  },
+  async headers() {
+    return [
+      {
+        source: "/landing/v1/:path*",
+        headers: [
+          { key: "Cache-Control", value: "public, max-age=31536000, immutable" },
+        ],
+      },
+      {
+        source: "/showreel/:path*",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "public, max-age=604800, stale-while-revalidate=2592000",
+          },
+        ],
+      },
+    ];
+  },
+  transpilePackages: ["@edward/ui"],
   experimental: {
     optimizePackageImports: ["lucide-react"],
   },

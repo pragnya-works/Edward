@@ -19,8 +19,6 @@
     "@linear/sdk": "^70.0.0",
     "@monaco-editor/react": "^4.7.0",
     "@radix-ui/react-context-menu": "^2.2.16",
-    "@react-three/fiber": "^9.5.0",
-    "@shadergradient/react": "^2.4.20",
     "@tabler/icons-react": "^3.36.1",
     "@tanstack/react-query": "^5.90.18",
     "better-auth": "^1.4.18",
@@ -39,7 +37,6 @@
     "remark-gfm": "^4.0.1",
     "seti-file-icons": "^0.0.8",
     "tailwind-merge": "^3.3.1",
-    "three": "^0.182.0",
     "zustand": "^5.0.8"
   },
   "devDependencies": {

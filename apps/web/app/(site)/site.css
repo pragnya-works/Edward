@@ -1,0 +1,19 @@
+@import "tailwindcss" source(none);
+@source "../../components/landing";
+@source "../layout.tsx";
+
+@theme inline {
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+}
+
+@layer base {
+  html {
+    background: #060708;
+    color-scheme: dark;
+  }
+
+  button {
+    cursor: pointer;
+  }
+}

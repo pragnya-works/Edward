@@ -1,0 +1,186 @@
+.landing {
+  --lp-ground: #060708;
+  --lp-raised: #0f1112;
+  --lp-ink: #f1f4f4;
+  --lp-mute: #9ba4a6;
+  --lp-line: rgb(255 255 255 / 0.12);
+  --lp-signal: #56c1da;
+
+  background: var(--lp-ground);
+  color: var(--lp-ink);
+}
+
+.landing-paper {
+  --lp-ground: #e9ecec;
+  --lp-raised: #ffffff;
+  --lp-ink: #0c1011;
+  --lp-mute: #556063;
+  --lp-line: rgb(12 16 17 / 0.14);
+  --lp-signal: #0f7f9a;
+
+  background: var(--lp-ground);
+  color: var(--lp-ink);
+}
+
+.landing-h2 {
+  font-size: clamp(2.25rem, 1.35rem + 3.6vw, 4.5rem);
+  font-weight: 500;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  text-wrap: balance;
+}
+
+.landing-lead {
+  color: var(--lp-mute);
+  font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem);
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+:is(.landing, .landing-header, .sign-in-dialog) :is(a, button, pre, textarea) {
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+:is(.landing, .landing-header, .sign-in-dialog) :is(a, button):focus-visible {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.25em;
+}
+
+:is(.landing-header, .sign-in-dialog) button[aria-label]:focus-visible {
+  background: rgb(255 255 255 / 0.14);
+}
+
+.landing-shell {
+  margin-inline: auto;
+  max-width: 90rem;
+  padding-inline: clamp(1.25rem, 0.4rem + 3.6vw, 3rem);
+  width: 100%;
+}
+
+.stage-visual {
+  height: 46svh;
+  overflow: hidden;
+  pointer-events: none;
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: var(--lp-ground);
+}
+
+.stage-text {
+  position: relative;
+  z-index: 20;
+}
+
+.stage-step {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 62svh;
+}
+
+.stage-intro {
+  justify-content: flex-start;
+  min-height: 54svh;
+  padding-bottom: 2.5rem;
+}
+
+.cube-frame {
+  aspect-ratio: 1;
+  bottom: 0;
+  height: 93%;
+  left: 50%;
+  position: absolute;
+  translate: -50% 0;
+}
+
+.stage-visual::after,
+.landing-grain::after {
+  background: url("/landing/v1/grain.png");
+  content: "";
+  inset: 0;
+  pointer-events: none;
+  position: absolute;
+}
+
+@media (min-width: 40rem) and (min-height: 48rem) {
+  .stage-visual {
+    height: 54svh;
+  }
+
+  .stage-intro {
+    min-height: 46svh;
+  }
+}
+
+@media (min-width: 64rem), (min-width: 40rem) and (max-height: 32rem) {
+  .stage-visual {
+    height: 100svh;
+    z-index: 10;
+  }
+
+  .stage-text {
+    margin-top: -100svh;
+  }
+
+  .stage-step {
+    max-width: min(30rem, 44%);
+    min-height: 100svh;
+  }
+
+  .stage-intro {
+    justify-content: center;
+    max-width: min(36rem, 46%);
+    min-height: 100svh;
+    padding-block: 5rem 1.5rem;
+  }
+
+  .cube-frame {
+    height: min(100%, 60vw, 62rem);
+    bottom: auto;
+    left: calc(50% + min(50vw, 45rem) * 0.4);
+    top: 50%;
+    translate: -50% -50%;
+  }
+}
+
+.landing-grain::after {
+  z-index: -5;
+}
+
+.sign-in-dialog {
+  outline: none;
+}
+
+.sign-in-dialog::backdrop {
+  background: rgb(0 0 0 / 0.72);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .cube-settle {
+    animation: cube-settle 1.2s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  @keyframes cube-settle {
+    from {
+      scale: 1.06;
+    }
+  }
+
+  .sign-in-dialog[open] {
+    animation: landing-row 0.3s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  .landing-row {
+    animation: landing-row 0.35s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  @keyframes landing-row {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+  }
+}
