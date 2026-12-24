@@ -13,7 +13,7 @@
   </p>
 
   <a href="https://www.youtube.com/watch?v=zIBuOmr92_s">
-    <img src=".github/readme/hero.webp" alt="Edward with a chat on the left and the habit tracker it built running in the preview on the right">
+    <img src="https://res.cloudinary.com/duhbdm1sx/image/upload/v1777439615/edward_h3gzyg.png" alt="Watch the demo" width="700" />
   </a>
 </div>
 
