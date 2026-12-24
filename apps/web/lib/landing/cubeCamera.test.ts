@@ -1,5 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { getScreenTransform, projectPoint } from "./cubeCamera";
+import {
+  getRimClipPath,
+  getScreenTransform,
+  isBelowRim,
+  projectPoint,
+} from "./cubeCamera";
 
 const RENDERED_POINTS = [
   { opening: 0, point: [-0.92, 0.92, 2.62], left: 0.5, top: 0.04433 },
@@ -8,6 +13,12 @@ const RENDERED_POINTS = [
   { opening: 0.5, point: [0.92, 0.92, 1.5], left: 0.81337, top: 0.50314 },
   { opening: 1, point: [-0.92, 0.92, 2.62], left: 0.5, top: 0.18904 },
   { opening: 1, point: [0.92, 0.92, 1.5], left: 0.82161, top: 0.60837 },
+] as const;
+
+const RIM_CORNERS = [
+  [0.935, 0.935, 1.97],
+  [0.935, -0.935, 1.97],
+  [-0.935, -0.935, 1.97],
 ] as const;
 
 function applyTransform(transform: string, x: number, y: number) {
@@ -47,5 +58,27 @@ describe("cubeCamera", () => {
       expect(placed.left).toBeCloseTo(expected.left * 800, 1);
       expect(placed.top).toBeCloseTo(expected.top * 800, 1);
     }
+  });
+
+  it.each([0, 0.5, 1])("clips along the box rim at %d", (opening) => {
+    const points = getRimClipPath(opening)
+      .slice("polygon(".length, -1)
+      .split(", ")
+      .map((point) => point.split(" ").map(Number.parseFloat));
+
+    expect(points.slice(0, 2)).toEqual([[0, 0], [100, 0]]);
+    RIM_CORNERS.forEach((corner, index) => {
+      const { left, top } = projectPoint(opening, corner);
+      expect(points[index + 2]?.[0]).toBeCloseTo(left * 100, 2);
+      expect(points[index + 2]?.[1]).toBeCloseTo(top * 100, 2);
+    });
+  });
+
+  it.each([
+    { height: 1.96, expected: true },
+    { height: 1.97, expected: false },
+    { height: 1.98, expected: false },
+  ])("reports $height below the rim as $expected", ({ height, expected }) => {
+    expect(isBelowRim(height)).toBe(expected);
   });
 });

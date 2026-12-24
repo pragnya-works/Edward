@@ -54,10 +54,19 @@ export function startCubePlayer(
 
   const store = createFrameStore({ isCompact, onChange: scheduleRender });
 
+  function prepareCanvas() {
+    if (canvas.width !== size) {
+      canvas.width = size;
+      canvas.height = size;
+    }
+    canvas.style.visibility = "visible";
+  }
+
   function clear() {
     if (!context) {
       return;
     }
+    prepareCanvas();
     context.globalAlpha = 1;
     context.fillStyle = GROUND_COLOR;
     context.fillRect(0, 0, size, size);
@@ -67,11 +76,7 @@ export function startCubePlayer(
     if (!context) {
       return;
     }
-    if (canvas.width !== size) {
-      canvas.width = size;
-      canvas.height = size;
-      canvas.style.visibility = "visible";
-    }
+    prepareCanvas();
     context.globalAlpha = opacity;
     context.drawImage(bitmap, 0, 0, size, size);
   }
@@ -114,22 +119,31 @@ export function startCubePlayer(
     }
   }
 
+  function isPending(frame: number): boolean {
+    return !store.get(frame) && !store.hasFailed(frame);
+  }
+
   function renderRestFrames(step: number) {
     const { index, eased } = stepProgress(step);
     const progress = isMotionReduced ? Math.round(eased) : eased;
     const mix = index === 0 ? smoothstep(progress, 0, REST_FADE_SHARE) : 1;
     store.focus(0, REST_FRAMES.length);
 
-    const closed = store.get(0);
-    const open = store.get(LAST_FRAME);
-    if (!closed || !open) {
+    if (REST_FRAMES.some(isPending)) {
       return;
     }
+    const closed = store.get(0);
+    const open = store.get(LAST_FRAME);
     const key = mix.toFixed(3);
     if (drawnKey !== key) {
       clear();
-      draw(closed, 1 - smoothstep(mix, 0, 0.5));
-      draw(open, smoothstep(mix, 0.5, 1));
+      if (closed) {
+        draw(closed, 1 - smoothstep(mix, 0, 0.5));
+      }
+      if (open) {
+        draw(open, smoothstep(mix, 0.5, 1));
+      }
+      canvas.style.visibility = closed || mix > 0 ? "visible" : "hidden";
       drawnKey = key;
     }
     screens.render({ index, eased: progress }, 1);
@@ -138,7 +152,7 @@ export function startCubePlayer(
   function render(now: number) {
     animationFrame = 0;
     const step = measureStep(elements);
-    if (isRestOnly) {
+    if (isRestOnly || store.hasFailed(LAST_FRAME)) {
       renderRestFrames(step);
     } else {
       renderSequence(step, now);

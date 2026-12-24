@@ -4,7 +4,7 @@ import { useRef, useState } from "react";
 import { X } from "lucide-react";
 import { GitHub } from "@edward/ui/components/icons/github";
 import { EdwardMark } from "@edward/ui/components/brand/edwardMark";
-import { clearPromptDraft } from "@/lib/chat/promptDraft";
+import { clearPromptDraft, keepPromptDraftForSignIn } from "@/lib/chat/promptDraft";
 
 const DIALOG_ID = "sign-in";
 
@@ -24,24 +24,28 @@ type Status = "idle" | "redirecting" | "failed";
 
 export function SignInDialog() {
   const dialogRef = useRef<HTMLDialogElement>(null);
-  const attemptRef = useRef(0);
+  const attemptRef = useRef<AbortController | null>(null);
   const [status, setStatus] = useState<Status>("idle");
 
-  async function handleSignIn() {
-    attemptRef.current += 1;
-    const attempt = attemptRef.current;
+  async function handleSignIn(): Promise<void> {
+    const attempt = new AbortController();
+    attemptRef.current = attempt;
     setStatus("redirecting");
 
     const hasStarted = await loadAuthClient()
-      .then(({ startGitHubSignIn }) => startGitHubSignIn())
+      .then(({ startGitHubSignIn }) => {
+        attempt.signal.throwIfAborted();
+        keepPromptDraftForSignIn();
+        return startGitHubSignIn(attempt.signal);
+      })
       .catch(() => false);
-    if (!hasStarted && attempt === attemptRef.current) {
+    if (!hasStarted && !attempt.signal.aborted) {
       setStatus("failed");
     }
   }
 
   function handleClose() {
-    attemptRef.current += 1;
+    attemptRef.current?.abort();
     clearPromptDraft();
     setStatus("idle");
   }

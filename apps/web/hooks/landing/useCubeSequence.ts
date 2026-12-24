@@ -1,5 +1,6 @@
 import { useEffect, useRef } from "react";
 import { startCubePlayer } from "@/lib/landing/cubePlayer";
+import { watchReducedMotion } from "@/lib/landing/deviceHints";
 
 export function useCubeSequence(stageId: string) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -11,7 +12,16 @@ export function useCubeSequence(stageId: string) {
       return;
     }
 
-    return startCubePlayer(canvas, stage);
+    let stopPlayer = startCubePlayer(canvas, stage);
+    const stopWatching = watchReducedMotion(() => {
+      stopPlayer();
+      stopPlayer = startCubePlayer(canvas, stage);
+    });
+
+    return () => {
+      stopWatching();
+      stopPlayer();
+    };
   }, [stageId]);
 
   return canvasRef;

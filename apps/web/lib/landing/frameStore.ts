@@ -2,6 +2,8 @@ import { closestFrames, getFrameUrl } from "./cubeFrames";
 
 const PARALLEL_LOADS = 4;
 const PARALLEL_DECODES = 3;
+const LOAD_ATTEMPTS = 3;
+const RETRY_DELAY_MS = 800;
 
 interface FrameStoreOptions {
   isCompact: boolean;
@@ -13,8 +15,13 @@ export interface FrameStore {
   focus: (target: number, maxDecoded: number) => void;
   get: (frame: number) => ImageBitmap | undefined;
   nearest: (target: number) => number | undefined;
+  hasFailed: (frame: number) => boolean;
   release: () => void;
   dispose: () => void;
+}
+
+function wait(durationMs: number): Promise<void> {
+  return new Promise((resolve) => setTimeout(resolve, durationMs));
 }
 
 export function createFrameStore({
@@ -24,28 +31,51 @@ export function createFrameStore({
   const blobs = new Map<number, Blob>();
   const bitmaps = new Map<number, ImageBitmap>();
   const decoding = new Set<number>();
+  const failed = new Set<number>();
   const abortController = new AbortController();
   const { signal } = abortController;
   let queue: number[] = [];
   let wanted: number[] = [];
   let activeLoads = 0;
 
-  async function fetchFrame(frame: number) {
+  async function fetchFrame(frame: number): Promise<Blob | undefined> {
     try {
       const response = await fetch(getFrameUrl(frame, isCompact), {
         signal,
         priority: "low",
       });
-      if (response.ok) {
-        blobs.set(frame, await response.blob());
-        onChange();
-      }
+      return response.ok ? await response.blob() : undefined;
     } catch {
-      return;
-    } finally {
-      activeLoads -= 1;
-      loadNextFrames();
+      return undefined;
     }
+  }
+
+  async function fetchWithRetry(frame: number): Promise<Blob | undefined> {
+    for (let attempt = 0; attempt < LOAD_ATTEMPTS && !signal.aborted; attempt += 1) {
+      if (attempt > 0) {
+        await wait(RETRY_DELAY_MS * attempt);
+      }
+      const blob = await fetchFrame(frame);
+      if (blob) {
+        return blob;
+      }
+    }
+    return undefined;
+  }
+
+  async function loadFrame(frame: number): Promise<void> {
+    const blob = await fetchWithRetry(frame);
+    activeLoads -= 1;
+    if (signal.aborted) {
+      return;
+    }
+    if (blob) {
+      blobs.set(frame, blob);
+    } else {
+      failed.add(frame);
+    }
+    onChange();
+    loadNextFrames();
   }
 
   function loadNextFrames() {
@@ -55,11 +85,11 @@ export function createFrameStore({
         return;
       }
       activeLoads += 1;
-      void fetchFrame(frame);
+      void loadFrame(frame);
     }
   }
 
-  async function decodeFrame(frame: number, blob: Blob) {
+  async function decodeFrame(frame: number, blob: Blob): Promise<void> {
     decoding.add(frame);
     try {
       const bitmap = await createImageBitmap(blob);
@@ -71,6 +101,8 @@ export function createFrameStore({
       onChange();
     } catch {
       blobs.delete(frame);
+      failed.add(frame);
+      onChange();
     } finally {
       decoding.delete(frame);
       decodeWantedFrames();
@@ -118,6 +150,9 @@ export function createFrameStore({
     },
     nearest(target) {
       return closestFrames(bitmaps.keys(), target, 1)[0];
+    },
+    hasFailed(frame) {
+      return failed.has(frame);
     },
     release,
     dispose() {

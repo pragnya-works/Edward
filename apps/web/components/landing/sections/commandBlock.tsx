@@ -17,7 +17,7 @@ export function CommandBlock({ title, command }: CommandBlockProps) {
 
   useEffect(() => () => window.clearTimeout(timer.current), []);
 
-  async function copy() {
+  async function copy(): Promise<void> {
     const hasCopied = await copyTextToClipboard(command);
     if (!hasCopied) {
       return;

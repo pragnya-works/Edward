@@ -4,9 +4,10 @@ const authClient = createAuthClient({
   baseURL: process.env.NEXT_PUBLIC_BETTER_AUTH_URL,
 });
 
-export async function startGitHubSignIn(): Promise<boolean> {
+export async function startGitHubSignIn(signal?: AbortSignal): Promise<boolean> {
   const { error } = await authClient.signIn.social({
     provider: "github",
+    fetchOptions: { signal },
   });
   return !error;
 }
