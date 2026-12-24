@@ -43,7 +43,27 @@ if (process.env.NEXT_PUBLIC_SENTRY_DSN && !hasValidSentryTunnel) {
   );
 }
 
+const SESSION_COOKIES = [
+  "better-auth.session_token",
+  "__Secure-better-auth.session_token",
+];
+
+function cacheHeaders(value) {
+  return ["Cache-Control", "CDN-Cache-Control", "Vercel-CDN-Cache-Control"].map(
+    (key) => ({ key, value }),
+  );
+}
+
 const nextConfig = {
+  async rewrites() {
+    return {
+      beforeFiles: SESSION_COOKIES.map((key) => ({
+        source: "/",
+        has: [{ type: "cookie", key }],
+        destination: "/home",
+      })),
+    };
+  },
   async redirects() {
     return [
       {
@@ -69,9 +89,19 @@ const nextConfig = {
           { key: "Vercel-CDN-Cache-Control", value: "no-store" },
         ],
       },
+      {
+        source: "/landing/v2/:path*",
+        headers: cacheHeaders("public, max-age=31536000, immutable"),
+      },
+      {
+        source: "/showreel/:path*",
+        headers: cacheHeaders(
+          "public, max-age=604800, stale-while-revalidate=2592000",
+        ),
+      },
     ];
   },
-  transpilePackages: ["@edward/ui", "@shadergradient/react"],
+  transpilePackages: ["@edward/ui"],
   experimental: {
     optimizePackageImports: ["lucide-react"],
   },
