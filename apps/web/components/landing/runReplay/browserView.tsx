@@ -31,6 +31,7 @@ export function BrowserView({ state }: BrowserViewProps) {
           Build an invoice dashboard that flags overdue payments
         </p>
         <p
+          aria-hidden={!hasReply}
           className={cn(
             "mt-5 max-w-[26rem] text-[0.9375rem] leading-relaxed transition-opacity duration-300",
             hasReply ? "opacity-100" : "opacity-0",
@@ -50,6 +51,7 @@ export function BrowserView({ state }: BrowserViewProps) {
           )}
         </ul>
         <p
+          aria-hidden={!isDone}
           className={cn(
             "mt-auto pt-6 text-[0.9375rem] text-[#9ba4a6] transition-opacity duration-300",
             isDone ? "opacity-100" : "opacity-0",

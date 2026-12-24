@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type FocusEvent } from "react";
 import { Menu, X } from "lucide-react";
 import { EdwardMark } from "@edward/ui/components/brand/edwardMark";
 import { cn } from "@edward/ui/lib/utils";
@@ -57,9 +57,16 @@ export function SiteHeader() {
     };
   }, [isMenuOpen]);
 
+  function handleBlur({ currentTarget, relatedTarget }: FocusEvent<HTMLElement>) {
+    if (relatedTarget && !currentTarget.contains(relatedTarget)) {
+      setIsMenuOpen(false);
+    }
+  }
+
   return (
     <>
       <header
+        onBlur={handleBlur}
         className={cn(
           "landing-header sticky top-0 z-40 w-full text-[#f1f4f4] transition-colors duration-300",
           isScrolled || isMenuOpen ? "bg-[#050709]" : "bg-transparent",

@@ -4,6 +4,7 @@ import { useRef, useState } from "react";
 import { X } from "lucide-react";
 import { GitHub } from "@edward/ui/components/icons/github";
 import { EdwardMark } from "@edward/ui/components/brand/edwardMark";
+import { clearPromptDraft } from "@/lib/chat/promptDraft";
 
 const DIALOG_ID = "sign-in";
 
@@ -23,19 +24,26 @@ type Status = "idle" | "redirecting" | "failed";
 
 export function SignInDialog() {
   const dialogRef = useRef<HTMLDialogElement>(null);
+  const attemptRef = useRef(0);
   const [status, setStatus] = useState<Status>("idle");
 
   async function handleSignIn() {
+    attemptRef.current += 1;
+    const attempt = attemptRef.current;
     setStatus("redirecting");
-    try {
-      const { startGitHubSignIn } = await loadAuthClient();
-      const hasStarted = await startGitHubSignIn();
-      if (!hasStarted) {
-        setStatus("failed");
-      }
-    } catch {
+
+    const hasStarted = await loadAuthClient()
+      .then(({ startGitHubSignIn }) => startGitHubSignIn())
+      .catch(() => false);
+    if (!hasStarted && attempt === attemptRef.current) {
       setStatus("failed");
     }
+  }
+
+  function handleClose() {
+    attemptRef.current += 1;
+    clearPromptDraft();
+    setStatus("idle");
   }
 
   return (
@@ -44,7 +52,7 @@ export function SignInDialog() {
       id={DIALOG_ID}
       aria-labelledby="sign-in-title"
       className="sign-in-dialog m-auto w-[min(26rem,calc(100vw-2rem))] rounded-3xl bg-[#121516] p-0 text-[#f1f4f4]"
-      onClose={() => setStatus("idle")}
+      onClose={handleClose}
       onClick={(event) => {
         if (event.target === event.currentTarget) {
           dialogRef.current?.close();

@@ -169,6 +169,8 @@ export function startCubePlayer(
     if (isOnScreen) {
       scheduleRender();
     } else {
+      cancelAnimationFrame(animationFrame);
+      animationFrame = 0;
       store.release();
       screens.hide();
     }

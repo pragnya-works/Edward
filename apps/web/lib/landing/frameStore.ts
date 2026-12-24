@@ -1,6 +1,7 @@
 import { closestFrames, getFrameUrl } from "./cubeFrames";
 
 const PARALLEL_LOADS = 4;
+const PARALLEL_DECODES = 3;
 
 interface FrameStoreOptions {
   isCompact: boolean;
@@ -72,6 +73,19 @@ export function createFrameStore({
       blobs.delete(frame);
     } finally {
       decoding.delete(frame);
+      decodeWantedFrames();
+    }
+  }
+
+  function decodeWantedFrames() {
+    for (const frame of wanted) {
+      if (decoding.size >= PARALLEL_DECODES) {
+        return;
+      }
+      const blob = blobs.get(frame);
+      if (blob && !bitmaps.has(frame) && !decoding.has(frame)) {
+        void decodeFrame(frame, blob);
+      }
     }
   }
 
@@ -97,12 +111,7 @@ export function createFrameStore({
     focus(target, maxDecoded) {
       wanted = closestFrames(blobs.keys(), target, maxDecoded);
       keepOnly(wanted);
-      for (const frame of wanted) {
-        const blob = blobs.get(frame);
-        if (blob && !bitmaps.has(frame) && !decoding.has(frame)) {
-          void decodeFrame(frame, blob);
-        }
-      }
+      decodeWantedFrames();
     },
     get(frame) {
       return bitmaps.get(frame);

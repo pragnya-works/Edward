@@ -48,6 +48,13 @@
   text-underline-offset: 0.25em;
 }
 
+.landing pre:focus-visible {
+  background: rgb(255 255 255 / 0.1);
+  border-radius: 0.25rem;
+  box-shadow: 0 0 0 0.75rem rgb(255 255 255 / 0.1);
+  color: var(--lp-ink);
+}
+
 :is(.landing-header, .sign-in-dialog) button[aria-label]:focus-visible {
   background: rgb(255 255 255 / 0.14);
 }

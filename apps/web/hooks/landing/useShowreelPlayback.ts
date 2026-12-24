@@ -1,10 +1,11 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type SyntheticEvent } from "react";
 import { useInView } from "motion/react";
 import { useTabVisibility } from "@edward/ui/hooks/useTabVisibility";
 import {
   isCompactViewport,
   isConstrainedDevice,
   prefersReducedMotion,
+  watchReducedMotion,
 } from "@/lib/landing/deviceHints";
 
 const FULL_VIDEO_URL = "/showreel/edward-1080p.mp4";
@@ -33,13 +34,18 @@ export function useShowreelPlayback() {
       return;
     }
 
-    const canAutoplay = !prefersReducedMotion() && !isConstrainedDevice();
-    const shouldPlay = playbackChoiceRef.current ?? canAutoplay;
-    if (isInView && isTabVisible && shouldPlay) {
-      playVideo(video);
-    } else {
-      video.pause();
-    }
+    const syncPlayback = () => {
+      const canAutoplay = !prefersReducedMotion() && !isConstrainedDevice();
+      const shouldPlay = playbackChoiceRef.current ?? canAutoplay;
+      if (isInView && isTabVisible && shouldPlay) {
+        playVideo(video);
+      } else {
+        video.pause();
+      }
+    };
+
+    syncPlayback();
+    return watchReducedMotion(syncPlayback);
   }, [isInView, isTabVisible]);
 
   function togglePlayback() {
@@ -70,6 +76,12 @@ export function useShowreelPlayback() {
     }
   }
 
+  function handleTimeUpdate({ currentTarget }: SyntheticEvent<HTMLVideoElement>) {
+    if (currentTarget.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA) {
+      setHasPicture(true);
+    }
+  }
+
   return {
     videoRef,
     isPlaying,
@@ -79,7 +91,7 @@ export function useShowreelPlayback() {
     toggleSound,
     videoEvents: {
       onPlay: () => setIsPlaying(true),
-      onTimeUpdate: () => setHasPicture(true),
+      onTimeUpdate: handleTimeUpdate,
       onPause: () => setIsPlaying(false),
       onError: () => setIsPlaying(false),
     },
