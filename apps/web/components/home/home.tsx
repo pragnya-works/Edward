@@ -1,16 +1,13 @@
 "use client";
 
-import { ShaderGradientBackground } from "@/components/home/shaderGradient";
 import { Hero } from "@/components/home/hero";
-import { Features } from "@/components/home/features";
-import { CTASection } from "@/components/home/ctaSection";
-import { Footer } from "@/components/home/footer";
 import { TopFade } from "@/components/home/topFade";
 import { useSession } from "@/lib/auth-client";
 import { m } from "motion/react";
 import { RecentProjects } from "@/components/home/recentProjects";
 import { BlueprintBackground } from "@/components/home/blueprintBackground";
-import { useEffect, useSyncExternalStore } from "react";
+import { SessionLoader } from "@/components/layouts/sessionLoader";
+import { useEffect, useSyncExternalStore, type ReactNode } from "react";
 import {
   LOCATION_CHANGE_EVENT,
   quickScrollToRecentProjects,
@@ -93,39 +90,15 @@ function SectionScrollHandler({
   return null;
 }
 
-function LandingPage() {
-  return (
-    <div className="flex flex-col min-h-screen dark">
-      <TopFade />
-      <ShaderGradientBackground />
-      <main className="flex-1">
-        <Hero />
-        <div className="relative -mt-48">
-          <div
-            className="absolute inset-0 bg-background pointer-events-none"
-            style={{
-              maskImage:
-                "linear-gradient(to bottom, transparent, black 400px, black)",
-              WebkitMaskImage:
-                "linear-gradient(to bottom, transparent, black 400px, black)",
-            }}
-          />
-          <div className="relative z-10">
-            <Features />
-            <CTASection />
-            <Footer />
-          </div>
-        </div>
-      </main>
-    </div>
-  );
+interface HomeProps {
+  landing: ReactNode;
 }
 
-export default function Home() {
-  const { data: session } = useSession();
+export default function Home({ landing }: HomeProps) {
+  const { data: session, isPending } = useSession();
 
   if (!session?.user) {
-    return <LandingPage />;
+    return isPending ? <SessionLoader /> : landing;
   }
 
   return (
