@@ -8,7 +8,7 @@ import { type ReactNode, useState } from "react";
 import UserProfile from "../userProfile";
 import { usePathname } from "next/navigation";
 import { useRecentChats } from "@/hooks/server-state/useRecentChats";
-import { EdwardLogoLoader } from "@/components/chat/edwardLogoLoader";
+import { SessionLoader } from "@/components/layouts/sessionLoader";
 import { useMinimumLoadingDuration } from "@/hooks/useMinimumLoadingDuration";
 import { useFadeOverlay } from "@/hooks/useFadeOverlay";
 
@@ -25,8 +25,9 @@ export default function ConditionalSidebarLayout({
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
   const isChatConversationRoute = pathname.startsWith("/chat/");
+  const isHomeRoute = pathname === "/" || pathname === "/home";
   const shouldShowSessionLoader = useMinimumLoadingDuration(
-    isPending && !isChatConversationRoute,
+    isPending && !isChatConversationRoute && !isHomeRoute,
     2500,
   );
 
@@ -76,20 +77,10 @@ export default function ConditionalSidebarLayout({
     <>
       {!shouldShowSessionLoader ? content : null}
       {overlayVisible && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[oklch(0.145_0_0)]"
-          style={{
-            opacity: isFadingOut ? 0 : 1,
-            transition: `opacity ${FADE_DURATION_MS}ms ease-in-out`,
-            pointerEvents: isFadingOut ? "none" : "auto",
-          }}
-          aria-hidden={isFadingOut}
-        >
-          <EdwardLogoLoader
-            className="w-[240px] md:w-[320px] aspect-square text-white"
-            withBackground
-          />
-        </div>
+        <SessionLoader
+          isFadingOut={isFadingOut}
+          fadeDurationMs={FADE_DURATION_MS}
+        />
       )}
     </>
   );
