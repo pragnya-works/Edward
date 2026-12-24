@@ -3,9 +3,9 @@ import { GitBranch, Lock } from "lucide-react";
 const COMMIT_FILES = [
   { path: "package.json", change: "changed" },
   { path: "src/app/page.tsx", change: "changed" },
-  { path: "src/components/habit-card.tsx", change: "added" },
-  { path: "src/components/week-chart.tsx", change: "added" },
-  { path: "src/lib/use-habits.ts", change: "added" },
+  { path: "src/components/invoice-list.tsx", change: "added" },
+  { path: "src/components/trend-chart.tsx", change: "added" },
+  { path: "src/lib/invoices.ts", change: "added" },
 ] as const;
 
 const FACTS = [
@@ -31,7 +31,7 @@ export function RepoSync() {
           <div className="flex flex-wrap items-center gap-x-6 gap-y-2 px-5 pt-6 text-[0.9375rem] text-[#9ba4a6] sm:px-8 sm:pt-8">
             <span className="flex items-center gap-2">
               <Lock className="size-4" aria-hidden="true" />
-              you/habit-tracker
+              you/invoice-dashboard
             </span>
             <span className="flex items-center gap-2">
               <GitBranch className="size-4" aria-hidden="true" />

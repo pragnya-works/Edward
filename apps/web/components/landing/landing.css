@@ -1,5 +1,5 @@
 .landing {
-  --lp-ground: #060708;
+  --lp-ground: #050709;
   --lp-raised: #0f1112;
   --lp-ink: #f1f4f4;
   --lp-mute: #9ba4a6;
@@ -96,9 +96,33 @@
   translate: -50% 0;
 }
 
+.cube-screen {
+  background: linear-gradient(160deg, #1a1d1f, #0c0d0f 62%);
+  border-radius: 4.2em;
+  box-shadow:
+    0.1em 0.1em 0 #8f999c,
+    0.3em 0.3em 0 #3a4043,
+    0.5em 0.5em 0 #24282a,
+    0.7em 0.7em 0 #1b1e20,
+    0.9em 0.9em 0 #15181a,
+    1.1em 1.1em 0 #101213;
+  color: #f3f5f5;
+  font-size: 4px;
+  height: 60em;
+  left: 0;
+  line-height: 1.5;
+  overflow: hidden;
+  position: absolute;
+  top: 0;
+  transform-origin: 0 0;
+  visibility: hidden;
+  width: 60em;
+  will-change: transform, opacity;
+}
+
 .stage-visual::after,
 .landing-grain::after {
-  background: url("/landing/v1/grain.png");
+  background: url("/landing/v2/grain.png");
   content: "";
   inset: 0;
   pointer-events: none;
@@ -108,6 +132,10 @@
 @media (min-width: 40rem) and (min-height: 48rem) {
   .stage-visual {
     height: 54svh;
+  }
+
+  .cube-screen {
+    font-size: 6px;
   }
 
   .stage-intro {
@@ -143,6 +171,12 @@
     left: calc(50% + min(50vw, 45rem) * 0.4);
     top: 50%;
     translate: -50% -50%;
+  }
+}
+
+@media (min-width: 64rem) {
+  .cube-screen {
+    font-size: 10px;
   }
 }
 

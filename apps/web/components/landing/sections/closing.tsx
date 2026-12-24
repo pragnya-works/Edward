@@ -6,10 +6,10 @@ export function Closing() {
   return (
     <section aria-labelledby="closing-title" className="landing-grain relative isolate overflow-hidden">
       <picture>
-        <source media="(max-width: 1023px)" srcSet="/landing/v1/closing-portrait.webp" />
+        <source media="(max-width: 1023px)" srcSet="/landing/v2/closing-portrait.webp" />
         <img
-          src="/landing/v1/closing.webp"
-          srcSet="/landing/v1/closing-1400.webp 1400w, /landing/v1/closing.webp 2200w"
+          src="/landing/v2/closing.webp"
+          srcSet="/landing/v2/closing-1400.webp 1400w, /landing/v2/closing.webp 2200w"
           sizes="100vw"
           alt=""
           width={2200}

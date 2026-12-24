@@ -1,4 +1,6 @@
 import { getFrameUrl } from "@/lib/landing/cubeFrames";
+import { LIMITATIONS_URL } from "@/lib/landing/links";
+import { CubeScreens } from "./cubeScreens";
 import { CubeSequence } from "./cubeSequence";
 import { PromptBox } from "./promptBox";
 
@@ -7,7 +9,7 @@ const STAGE_ID = "stage";
 const CHAPTERS = [
   {
     title: "It starts with a sentence",
-    body: "This one asks for a habit tracker. The API saves the message and queues a run for a worker.",
+    body: "This one asks for an invoice dashboard. The API saves the message and queues a run for a worker.",
   },
   {
     title: "The agent writes the files",
@@ -30,13 +32,14 @@ export function CubeStage() {
         data-stage-visual
         className="stage-visual"
         role="img"
-        aria-label="Edward’s cube logo as a solid object. As you scroll it opens, and four screens rise out of it: a prompt, a code file, a build log and a finished habit tracker."
+        aria-label="Edward’s cube logo as a solid object. As you scroll it opens, and four screens rise out of it in turn: a prompt, a code file, a finished build and the invoice dashboard it made."
       >
         <div className="cube-frame cube-settle">
           <picture>
             <source media="(max-width: 1023px)" srcSet={getFrameUrl(0, true)} />
             <img
-              src={getFrameUrl(0, false)}
+              src={getFrameUrl(0, true)}
+              srcSet={`${getFrameUrl(0, true)} 1x, ${getFrameUrl(0, false)} 1.5x`}
               alt=""
               width={1080}
               height={1080}
@@ -45,6 +48,7 @@ export function CubeStage() {
             />
           </picture>
           <CubeSequence stageId={STAGE_ID} />
+          <CubeScreens />
         </div>
       </div>
 
@@ -68,7 +72,9 @@ export function CubeStage() {
           <p className="mt-4 text-sm leading-relaxed text-(--lp-mute)">
             This is an experimental project, not a production service.{" "}
             <a
-              href="#limitations"
+              href={LIMITATIONS_URL}
+              target="_blank"
+              rel="noopener noreferrer"
               className="text-(--lp-ink) underline decoration-(--lp-line) underline-offset-4 transition-colors hover:decoration-current"
             >
               Read the limitations

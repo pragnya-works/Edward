@@ -1,4 +1,5 @@
 @import "tailwindcss" source(none);
+@import "../../components/landing/landing.css";
 @source "../../components/landing";
 @source "../layout.tsx";
 
@@ -9,7 +10,7 @@
 
 @layer base {
   html {
-    background: #060708;
+    background: #050709;
     color-scheme: dark;
   }
 

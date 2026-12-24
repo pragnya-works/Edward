@@ -22,12 +22,12 @@ export type ReplayAction =
 
 export const RUN_EVENTS: readonly ReplayEvent[] = [
   { type: ParserEventType.META, detail: "session_start" },
-  { type: ParserEventType.TEXT, detail: "On it. A Next.js app with your habits…" },
-  { type: ParserEventType.SANDBOX_START, detail: "habit-tracker" },
+  { type: ParserEventType.TEXT, detail: "On it. A Next.js app with the total…" },
+  { type: ParserEventType.SANDBOX_START, detail: "invoice-dashboard" },
   { type: ParserEventType.INSTALL_CONTENT, detail: "recharts, lucide-react" },
-  { type: ParserEventType.FILE_END, detail: "src/lib/use-habits.ts" },
-  { type: ParserEventType.FILE_END, detail: "src/components/habit-card.tsx" },
-  { type: ParserEventType.FILE_END, detail: "src/components/week-chart.tsx" },
+  { type: ParserEventType.FILE_END, detail: "src/lib/invoices.ts" },
+  { type: ParserEventType.FILE_END, detail: "src/components/invoice-list.tsx" },
+  { type: ParserEventType.FILE_END, detail: "src/components/trend-chart.tsx" },
   { type: ParserEventType.FILE_END, detail: "src/app/page.tsx" },
   { type: ParserEventType.SANDBOX_END, detail: "4 files" },
   { type: ParserEventType.BUILD_STATUS, detail: "queued" },

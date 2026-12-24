@@ -28,7 +28,7 @@ export function BrowserView({ state }: BrowserViewProps) {
       >
         <h3 className="font-medium">In your browser</h3>
         <p className="mt-6 ml-auto max-w-[24rem] rounded-2xl bg-white/10 px-4 py-3 text-[0.9375rem] leading-snug">
-          Build a habit tracker with streaks and a weekly chart
+          Build an invoice dashboard that flags overdue payments
         </p>
         <p
           className={cn(
@@ -36,8 +36,8 @@ export function BrowserView({ state }: BrowserViewProps) {
             hasReply ? "opacity-100" : "opacity-0",
           )}
         >
-          On it. A Next.js app with your habits, streaks that count up when you
-          tick a day, and a weekly steps chart.
+          On it. A Next.js app with the total outstanding, a trend chart and a
+          list that puts late invoices first.
         </p>
         <ul className="mt-6 space-y-3 font-mono text-[0.8125rem]">
           {WRITTEN_FILES.map(({ path, index }) =>

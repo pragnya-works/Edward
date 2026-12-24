@@ -47,8 +47,8 @@ Common keys:
 ## Integration Notes
 
 - `/` serves the static landing page. A request with a Better Auth session cookie is rewritten to `/home` in `next.config.mjs`, and an expired session falls back to the landing page there.
-- Files in `public/landing/v1` are cached as immutable. Put changed renders in a new version folder.
-- The landing cube decodes at most nine frames at a time. Slow connections, low-memory devices, and reduced motion load five frames instead of the full sequence.
+- Files in `public/landing/v2` are cached as immutable. Put changed renders in a new version folder.
+- The landing cube opens with rendered frames, at most five decoded at a time. The screens that rise out of it are HTML, placed by `lib/landing/cubeCamera.ts` with the same camera as the render. Changing the render's camera means changing that file. Slow connections, low-memory devices, and reduced motion load two frames instead of the full sequence.
 - Auth handler is in `app/api/auth/[...all]/route.ts` via `@edward/auth`.
 - Shared UI/styles come from `@edward/ui`.
 - Image remote patterns are configured in `next.config.mjs`.

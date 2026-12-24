@@ -25,7 +25,7 @@ export function Showreel() {
     >
       <div className="landing-shell mb-10 flex flex-col gap-8 lg:mb-14 lg:flex-row lg:items-end lg:justify-between">
         <h2 id="showreel-title" className="landing-h2 max-w-[13ch]">
-          Watch it build a habit tracker
+          Watch a prompt become an app
         </h2>
         <ShowreelControls
           videoId={VIDEO_ID}
@@ -54,8 +54,8 @@ export function Showreel() {
           />
           <picture>
             <img
-              src="/landing/v1/showreel-1600.webp"
-              srcSet="/landing/v1/showreel-800.webp 800w, /landing/v1/showreel-1600.webp 1600w"
+              src="/landing/v2/showreel-1600.webp"
+              srcSet="/landing/v2/showreel-800.webp 800w, /landing/v2/showreel-1600.webp 1600w"
               sizes="100vw"
               alt=""
               width={1600}

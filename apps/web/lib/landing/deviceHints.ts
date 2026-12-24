@@ -11,6 +11,7 @@ type HintedNavigator = Navigator & {
 
 const FAST_CONNECTION = "4g";
 const LOW_MEMORY_GB = 2;
+const SHARP_PIXEL_RATIO = 1.25;
 const COMPACT_VIEWPORT_QUERY = "(max-width: 1023px)";
 const REDUCED_MOTION_QUERY = "(prefers-reduced-motion: reduce)";
 
@@ -41,6 +42,10 @@ export function isConstrainedDevice(): boolean {
 
 export function isCompactViewport(): boolean {
   return window.matchMedia(COMPACT_VIEWPORT_QUERY).matches;
+}
+
+export function needsCompactFrames(): boolean {
+  return isCompactViewport() || window.devicePixelRatio < SHARP_PIXEL_RATIO;
 }
 
 export function prefersReducedMotion(): boolean {

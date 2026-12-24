@@ -13,7 +13,7 @@ export function CubeSequence({ stageId }: CubeSequenceProps) {
     <canvas
       ref={canvasRef}
       aria-hidden="true"
-      className="absolute inset-0 size-full"
+      className="invisible absolute inset-0 size-full"
     />
   );
 }

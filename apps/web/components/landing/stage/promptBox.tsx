@@ -43,7 +43,7 @@ export function PromptBox() {
         name="prompt"
         rows={2}
         maxLength={PROMPT_INPUT_CONFIG.MAX_CHARS}
-        placeholder="A habit tracker with streaks and a weekly chart"
+        placeholder="An invoice dashboard that flags overdue payments"
         onKeyDown={handleKeyDown}
         className="block w-full resize-none bg-transparent px-3.5 pt-3 pb-2 text-[1.0625rem] leading-normal text-(--lp-ink) outline-none placeholder:text-[#8b9496]"
       />

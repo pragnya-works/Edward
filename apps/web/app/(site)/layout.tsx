@@ -6,7 +6,7 @@ import { SiteHeader } from "@/components/landing/header/siteHeader";
 
 export const viewport: Viewport = {
   colorScheme: "dark",
-  themeColor: "#060708",
+  themeColor: "#050709",
 };
 
 export default function SiteLayout({ children }: { children: ReactNode }) {

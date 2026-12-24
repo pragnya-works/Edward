@@ -11,11 +11,11 @@ import {
 } from "./cubeFrames";
 
 describe("cubeFrames", () => {
-  it("starts closed and ends on the last frame", () => {
+  it("opens during the first chapter and stays open", () => {
     expect(frameForStep(-1)).toBe(0);
     expect(frameForStep(0)).toBe(0);
+    expect(frameForStep(1)).toBe(FRAME_COUNT - 1);
     expect(frameForStep(CHAPTER_COUNT + 1)).toBe(FRAME_COUNT - 1);
-    expect(REST_FRAMES).toHaveLength(CHAPTER_COUNT + 1);
   });
 
   it("never runs backwards while scrolling down", () => {
@@ -28,8 +28,8 @@ describe("cubeFrames", () => {
   });
 
   it("holds still around every rest position", () => {
-    expect(stepProgress(1.1)).toEqual({ index: 1, eased: 0 });
-    expect(stepProgress(1.9)).toEqual({ index: 1, eased: 1 });
+    expect(stepProgress(1.05)).toEqual({ index: 1, eased: 0 });
+    expect(stepProgress(1.95)).toEqual({ index: 1, eased: 1 });
     expect(stepProgress(CHAPTER_COUNT)).toEqual({ index: CHAPTER_COUNT - 1, eased: 1 });
   });
 

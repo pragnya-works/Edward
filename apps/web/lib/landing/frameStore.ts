@@ -4,13 +4,12 @@ const PARALLEL_LOADS = 4;
 
 interface FrameStoreOptions {
   isCompact: boolean;
-  maxDecoded: number;
   onChange: () => void;
 }
 
 export interface FrameStore {
   load: (frames: readonly number[]) => void;
-  focus: (target: number) => void;
+  focus: (target: number, maxDecoded: number) => void;
   get: (frame: number) => ImageBitmap | undefined;
   nearest: (target: number) => number | undefined;
   release: () => void;
@@ -19,7 +18,6 @@ export interface FrameStore {
 
 export function createFrameStore({
   isCompact,
-  maxDecoded,
   onChange,
 }: FrameStoreOptions): FrameStore {
   const blobs = new Map<number, Blob>();
@@ -96,7 +94,7 @@ export function createFrameStore({
       queue.push(...frames);
       loadNextFrames();
     },
-    focus(target) {
+    focus(target, maxDecoded) {
       wanted = closestFrames(blobs.keys(), target, maxDecoded);
       keepOnly(wanted);
       for (const frame of wanted) {

@@ -38,8 +38,8 @@ export function BuiltFromScratch() {
     <section aria-labelledby="scratch-title" className="relative pb-32 lg:pb-48">
       <picture>
         <img
-          src="/landing/v1/macro.webp"
-          srcSet="/landing/v1/macro-1100.webp 1100w, /landing/v1/macro.webp 2200w"
+          src="/landing/v2/macro.webp"
+          srcSet="/landing/v2/macro-1100.webp 1100w, /landing/v2/macro.webp 2200w"
           sizes="(max-width: 1023px) 160vw, 100vw"
           alt=""
           width={2200}

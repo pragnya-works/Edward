@@ -3,6 +3,7 @@
 import { usePathname } from "next/navigation";
 import { SiteHeader } from "@/components/landing/header/siteHeader";
 import { useSession } from "@/lib/auth-client";
+import "@/components/landing/landing.css";
 
 export default function Navbar() {
   const { data: session, isPending } = useSession();

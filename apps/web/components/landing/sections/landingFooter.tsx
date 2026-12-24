@@ -15,7 +15,7 @@ export function LandingFooter() {
         <EdwardMark className="h-6 w-auto text-(--lp-ink)" />
         <span>
           © {new Date().getFullYear()} Edward by{" "}
-          <a href={PRAGNYA_URL} target="_blank" rel="noopener noreferrer" className="text-(--lp-ink) hover:underline">
+          <a href={PRAGNYA_URL} target="_blank" rel="noopener noreferrer" className="text-(--lp-ink) underline decoration-(--lp-line) underline-offset-4 transition-colors hover:decoration-current">
             Pragnya
           </a>
         </span>
